@@ -3,23 +3,54 @@ function moveScenery() {
 for (var i = 0; i < scenery.building.instances.length; i++){
   var buildingInstance = scenery.building.instances[i];
   buildingInstance.x += buildingInstance.speedX - currentLevel.speed;
+  if (buildingInstance.x + buildingInstance.width < 0) {
+    buildingInstance.x += scenery.building.loopWidth;
+  }
 }
-  for (var i = 0; scenery.lamp.instances.length; i++){
+  for (var i = 0; i < scenery.lamp.instances.length; i++){
     var lampInstance = scenery.lamp.instances[i];
     lampInstance.x += lampInstance.speedX - currentLevel.speed;
+    if (lampInstance.x + lampInstance.width < 0){
+      lampInstance.x += scenery.lamp.loopWidth;
+    }
   }
 }
 
 function generateLevel() {
   // TODO 3: Generate the current level's game objects
+  function generateLevel(){
+    for(let i = 0; i < currentLevel.gameObjects.length; i++){
+      let currentObject = currentLevel.gameObjects[i];
+create(currentObject);
+console.log(currentObject.type, currentObject.kind);
+    }
+  }
 }
 
 function create(obj) {
   // TODO 4: Create a game object based on its type and kind
+  if(object.type === "obstacle"){
+  makeObstacle(object);
+} else if (object.type === "enemy"){
+  makeEnemy(object);
+} else if (object.type === "powerup"){
+  makePowerup(object);
+} else if(object.type === "goal"){
+makeGoal(object);
+} else if (object.type === "platform") {
+  makeplatform(object);
 }
-
+}
 function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
+  let filterObjects = [];
+for (let i = 0; i < gameObjects.length; i++){
+  if (gameObjects[i].type === type){
+    filteredObjects.push(gameObjects[i]);
+  }
+}
+console.log(filteredObjects);
+return filteredObjects;
 }
 
 function moveGameObjects(objectList) {
